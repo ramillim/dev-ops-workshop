@@ -61,3 +61,53 @@ Once the container has stopped, remove it.
 ```shell
 docker rm nginx-demo
 ```
+
+Let's go over what we just experienced.
+
+## Main phases of a container lifecycle
+- Created
+- Running
+- Paused
+- Stopped
+- Deleted
+
+`docker create --name <container-name> <image-name>`
+
+`docker start <container-name>`
+
+Run command performs both the create and start.
+`docker run -it --name <container-name>`
+- `i`: interactive
+- `y` Allocate a psuedo-TTY (terminal)
+
+`docker pause <container-name>`
+
+Docker stop: Stops all processes in the container.
+`docker stop <container-name>`
+
+## Useful clean-up commands:
+
+Deletes all containers. Does not remove running containers.
+`docker rm $(docker container ps -a)`
+
+Pruning to reclaim disk space: https://docs.docker.com/engine/manage-resources/pruning/
+
+To clear up dangling images (untagged images)
+
+`docker image prune`
+
+To clear up containers
+
+`docker container prune`
+
+To clear up volumes
+
+`docker volume prune`
+
+There's also ways to prune build cache, networks, etc.
+
+To prune all the things
+
+`docker system prune`
+
+Include the `--volumes` flag to also prune those.
